@@ -87,11 +87,15 @@ public class GerenciadorDeNegociacoes {
         }
 
 
-        proponente.pagar(negociacao.getDinheiroOferecido());
-        destinatario.receberDinheiro(negociacao.getDinheiroOferecido());
+        if (negociacao.getDinheiroOferecido().signum() > 0) {
+            proponente.pagar(negociacao.getDinheiroOferecido());
+            destinatario.receberDinheiro(negociacao.getDinheiroOferecido());
+        }
 
-        destinatario.pagar(negociacao.getDinheiroSolicitado());
-        proponente.receberDinheiro(negociacao.getDinheiroSolicitado());
+        if (negociacao.getDinheiroSolicitado().signum() > 0) {
+            destinatario.pagar(negociacao.getDinheiroSolicitado());
+            proponente.receberDinheiro(negociacao.getDinheiroSolicitado());
+        }
 
 
         for (Propriedade propriedade : negociacao.getPropriedadesOferecidas()) {
